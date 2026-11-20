@@ -2,72 +2,88 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Card } from '@/components/ui/Card';
-import { Lock, Code2, Sparkles, Server, Smartphone, Globe, Cpu, Blocks, Layers, MonitorSmartphone } from 'lucide-react';
+import { Lock, Server, Smartphone, Globe, Cpu, Layers, MonitorSmartphone, ShieldCheck } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/Icons';
 
 const projects = [
   {
     id: 1,
-    title: 'ANI Marketplace App',
+    title: 'ANI Marketplace App & Website',
     type: 'client' as const,
+    subType: 'Client Project – Startup Venture',
     icon: <MonitorSmartphone size={44} strokeWidth={1.5} />,
-    summary: 'A full-scale marketplace mobile application developed from scratch for a client. Features include multi-role user authentication, secure payment gateway integration using Razorpay & Stripe, and backend-connected product workflows. The admin dashboard is powered by a robust PostgreSQL database, ensuring seamless real-time transaction handling and order tracking.',
-    tech: ['Flutter', 'Node.js', 'PostgreSQL', 'Razorpay', 'Stripe', 'REST APIs'],
-    role: 'Full Stack Developer',
+    summary: 'A full-scale marketplace ecosystem consisting of a mobile application and web platform with authentication, product workflows, and payment integration. Implemented frontend interfaces, backend-connected features, database operations, and transaction workflows using REST APIs. Integrated payment technologies including Razorpay and Stripe.',
+    tech: ['Flutter', 'React.js', 'Node.js', 'PostgreSQL', 'Razorpay', 'Stripe', 'REST APIs'],
+    role: 'Full Stack & App Developer',
     isPrivate: true,
   },
   {
     id: 2,
-    title: 'Telephone Card Recharge App',
+    title: 'Climate Craft Website',
     type: 'client' as const,
-    icon: <Smartphone size={44} strokeWidth={1.5} />,
-    summary: 'A recharge application designed for telephone and RFID card balance management. Implemented the complete frontend and backend workflow, including user login, transaction handling, and balance update operations. Integrated Firebase for real-time data handling, secure authentication, and scalable database management.',
-    tech: ['Flutter', 'Firebase', 'Dart', 'State Management'],
-    role: 'App Developer',
+    subType: 'Client Project – Startup Venture',
+    icon: <Globe size={44} strokeWidth={1.5} />,
+    summary: 'Designed and developed a professional responsive website for Climate Craft to present its products, services, and business solutions. Implemented structured product sections, responsive layouts, navigation, interactive elements, and mobile-friendly frontend components focused on user-friendly interface design and professional website presentation.',
+    tech: ['React.js', 'Tailwind CSS', 'Responsive Web Design', 'JavaScript', 'UI/UX'],
+    role: 'Frontend Developer & UI/UX',
     isPrivate: true,
   },
   {
     id: 3,
-    title: 'ForenAdb Mobile Forensics',
+    title: 'Telephone Card Recharge Application',
+    type: 'client' as const,
+    subType: 'Client Project – Vithsutra Technologies',
+    icon: <Smartphone size={44} strokeWidth={1.5} />,
+    summary: 'Developed a recharge application for telephone and RFID card balance management with login, recharge workflows, and transaction handling. Implemented Firebase-backed authentication, balance updates, recharge operations, and application data handling.',
+    tech: ['Flutter', 'Firebase', 'Dart', 'RFID / Auth', 'Transaction Management'],
+    role: 'App Developer (Internship)',
+    isPrivate: true,
+  },
+  {
+    id: 4,
+    title: 'Attendance Management Website',
+    type: 'client' as const,
+    subType: 'Client Project – College',
+    icon: <Layers size={44} strokeWidth={1.5} />,
+    summary: 'Developed an attendance management website with dashboard and administrative workflows for tracking, monitoring, and managing attendance records. Features intuitive reporting, student & staff log tracking, and role-based permissions.',
+    tech: ['React.js', 'Node.js', 'Express.js', 'REST APIs', 'Dashboard UI'],
+    role: 'Full Stack Developer',
+    isPrivate: true,
+  },
+  {
+    id: 5,
+    title: 'Permission Management Portal',
+    type: 'client' as const,
+    subType: 'Client Project – College',
+    icon: <ShieldCheck size={44} strokeWidth={1.5} />,
+    summary: 'Developed a student permission request and approval portal with request submission, approval workflows, and user-interface design support. Connects students, Heads of Departments (HOD), and wardens through automated permission tracking.',
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'Figma', 'UI/UX Design'],
+    role: 'UI/UX & Frontend Developer',
+    isPrivate: true,
+  },
+  {
+    id: 6,
+    title: 'ForenAdb – Android Mobile Forensics Platform',
     type: 'academic' as const,
+    subType: 'Academic Research Project',
     icon: <Server size={44} strokeWidth={1.5} />,
-    summary: 'A desktop forensics platform built for extracting and analyzing Android device data through ADB-based communication. Capable of securely retrieving call logs, SMS, contacts, and app data. Engineered a SHA-256 evidence hashing mechanism for integrity verification and automated comprehensive PDF report generation for forensic analysis.',
-    tech: ['Python', 'Flask', 'SQLite', 'ADB', 'ReportLab'],
+    summary: 'Developed a mobile forensics platform for extracting and analyzing Android device data through ADB-based communication workflows. Implemented forensic data handling, evidence integrity verification using SHA-256 hashing, and automated dashboard and report generation workflows.',
+    tech: ['Python', 'Flask', 'SQLite', 'ADB', 'Evidence Hashing', 'ReportLab'],
     role: 'Developer & Researcher',
     isPrivate: false,
     github: 'https://github.com/likith9844/ForenAdb',
   },
   {
-    id: 4,
-    title: 'AI Sign Language Translator',
+    id: 7,
+    title: 'Sign Language Translation System',
     type: 'academic' as const,
+    subType: 'Academic Research Project',
     icon: <Cpu size={44} strokeWidth={1.5} />,
-    summary: 'An AI-powered sign language translation system that utilizes computer vision and machine learning to recognize hand gestures. Converts recognized gestures into understandable text output in real-time, serving as an accessibility support tool. Developed custom gesture-processing logic and integrated real-time interaction flows.',
+    summary: 'Developed an AI sign language translation system that processes gestures and converts them into understandable output for accessibility-focused communication. Applied computer vision and machine learning techniques to gesture recognition and real-time interaction workflows.',
     tech: ['Python', 'OpenCV', 'Machine Learning', 'TensorFlow', 'MediaPipe'],
-    role: 'ML Developer',
+    role: 'ML & Computer Vision Developer',
     isPrivate: false,
     github: 'https://github.com/likith9844/SignLanguageTranslator',
-  },
-  {
-    id: 5,
-    title: 'Corporate Attendance System',
-    type: 'client' as const,
-    icon: <Globe size={44} strokeWidth={1.5} />,
-    summary: 'A comprehensive attendance management web platform designed for corporate team monitoring. Features a dynamic dashboard and a powerful admin panel for tracking, monitoring, and managing employee attendance records, leave requests, and performance metrics across different organizational teams.',
-    tech: ['React.js', 'Node.js', 'Express', 'MongoDB', 'Tailwind CSS'],
-    role: 'Frontend Developer',
-    isPrivate: true,
-  },
-  {
-    id: 6,
-    title: 'Permission Management Portal',
-    type: 'client' as const,
-    icon: <Layers size={44} strokeWidth={1.5} />,
-    summary: 'A role-based student permission request and approval portal designed for educational institutions. Facilitates a seamless approval workflow between students, Heads of Departments (HOD), and wardens. The entire UI/UX was prototyped in Figma and translated into a highly responsive, accessible web application.',
-    tech: ['HTML5', 'CSS3', 'JavaScript', 'Figma', 'UI/UX Design'],
-    role: 'UI/UX & Frontend Developer',
-    isPrivate: true,
   }
 ];
 
@@ -75,8 +91,8 @@ type FilterType = 'all' | 'client' | 'academic';
 
 const filters: { key: FilterType; label: string }[] = [
   { key: 'all', label: 'All Projects' },
-  { key: 'client', label: 'Client Work' },
-  { key: 'academic', label: 'Academic & AI' },
+  { key: 'client', label: 'Client & Startup Work' },
+  { key: 'academic', label: 'Academic & AI Research' },
 ];
 
 export default function Projects() {
@@ -90,10 +106,10 @@ export default function Projects() {
         <div className="mb-14">
           <span className="label">01 — Portfolio</span>
           <h1 className="text-4xl md:text-5xl font-heading font-bold tracking-tight mt-4 mb-4">
-            My Projects
+            Featured Projects
           </h1>
           <p className="text-muted max-w-2xl">
-            A deep dive into my software engineering journey. From scalable full-stack client applications to AI-driven academic research — these projects highlight my ability to architect and build robust solutions.
+            A comprehensive look into my software development journey — encompassing early-stage startup ventures, client applications, industry internship platforms, and AI-driven academic research.
           </p>
           <div className="h-1 w-12 rounded-full bg-gradient-to-r from-primary to-accent mt-6" />
         </div>
@@ -106,7 +122,7 @@ export default function Projects() {
               onClick={() => setFilter(f.key)}
               className={`px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 cursor-pointer ${
                 filter === f.key
-                  ? 'bg-primary/10 text-primary border border-primary/25'
+                  ? 'bg-primary/10 text-primary border border-primary/25 shadow-sm'
                   : 'bg-surface border border-border-color text-muted hover:text-foreground hover:border-primary/15'
               }`}
             >
@@ -138,7 +154,7 @@ export default function Projects() {
                 <div className="card-accent group overflow-hidden">
                   <div className="flex flex-col md:flex-row">
                     
-                    {/* Visual / Icon Area - Upgraded for Premium Look */}
+                    {/* Visual / Icon Area */}
                     <div className="md:w-[22rem] bg-[#141413] border-b md:border-b-0 md:border-r border-border-color p-8 flex flex-col items-center justify-center shrink-0 relative overflow-hidden h-64 md:h-auto">
                        
                        {/* Animated Glow Background */}
@@ -163,7 +179,7 @@ export default function Projects() {
                             ? 'bg-primary/10 text-primary border border-primary/20'
                             : 'bg-secondary/10 text-secondary border border-secondary/20'
                         }`}>
-                          {project.type}
+                          {project.type === 'client' ? 'Client' : 'Academic'}
                         </span>
                       </div>
                       
@@ -177,12 +193,13 @@ export default function Projects() {
 
                     {/* Content Area */}
                     <div className="p-7 md:p-9 flex flex-col flex-grow">
-                      <div className="flex items-center justify-between gap-4 mb-2">
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-1">
                         <h3 className="text-2xl font-heading font-bold">{project.title}</h3>
+                        <span className="text-xs text-muted/70 font-mono">{project.subType}</span>
                       </div>
                       
-                      <p className="label mb-5 text-muted/80">{project.role}</p>
-                      <p className="text-muted text-sm leading-relaxed mb-8 max-w-3xl flex-grow">
+                      <p className="label mb-4 text-primary font-medium text-xs">{project.role}</p>
+                      <p className="text-muted text-sm leading-relaxed mb-6 max-w-3xl flex-grow">
                         {project.summary}
                       </p>
 

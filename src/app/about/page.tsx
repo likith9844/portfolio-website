@@ -3,18 +3,19 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Card, CardContent, CardHeader } from '@/components/ui/Card';
-import { Briefcase, GraduationCap, MapPin, Calendar, Wrench, Cpu, BookOpen } from 'lucide-react';
+import { Briefcase, GraduationCap, MapPin, Calendar, Wrench, Cpu, BookOpen, Rocket, Award, Languages } from 'lucide-react';
 
 const fade = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
 const stagger = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } } };
 
 const skills = [
-  { category: "Languages", items: ['JavaScript', 'Python', 'Dart', 'SQL', 'HTML5', 'CSS3'] },
-  { category: "Frameworks", items: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'Tailwind CSS', 'Flutter', 'MERN Stack'] },
+  { category: "Programming Languages", items: ['JavaScript', 'Python', 'SQL', 'Dart', 'HTML'] },
+  { category: "Frameworks / Libraries", items: ['React.js', 'Node.js', 'Express.js', 'Flutter', 'Flask', 'Tailwind CSS', 'MERN Stack'] },
+  { category: "Web Development", items: ['HTML5', 'CSS3', 'Responsive Web Design', 'REST APIs', 'UI/UX Design'] },
   { category: "Databases", items: ['MongoDB', 'PostgreSQL', 'Firebase', 'SQLite'] },
-  { category: "Cloud & DevOps", items: ['AWS', 'Docker', 'CI/CD', 'Git', 'GitHub', 'REST APIs', 'VS Code'] },
-  { category: "AI & Tools", items: ['Prompt Engineering', 'LLM Integration', 'AI-Assisted Development', 'ChatGPT', 'Cursor AI', 'GitHub Copilot'] },
-  { category: "Design", items: ['Figma', 'UI/UX Design', 'Responsive Design', 'Wireframing'] },
+  { category: "Tools", items: ['Git', 'GitHub', 'Docker', 'ADB', 'Figma'] },
+  { category: "Cloud & DevOps", items: ['AWS Cloud Computing', 'CI/CD Pipelines'] },
+  { category: "Concepts", items: ['Data Structures & Algorithms', 'Full-Stack Development', 'Mobile App Development', 'AI-assisted Development'] },
 ];
 
 export default function About() {
@@ -33,56 +34,91 @@ export default function About() {
 
         <motion.div variants={fade} transition={{ duration: 0.5 }} className="space-y-5 text-muted leading-relaxed mb-24">
           <p>
-            I am a <strong className="text-foreground">Full Stack Developer, App Developer, and AI-powered engineer</strong> with a strong focus on building production-quality software. With a B.E. in Computer Science & Engineering from Alva&apos;s Institute of Engineering and Technology (CGPA: <strong className="text-foreground">8.9/10</strong>), I have accumulated hands-on experience through real client projects, internships, and academic research.
+            I am a <strong className="text-foreground">Software Developer, Full Stack & App Developer, and AI Engineer</strong> with hands-on experience delivering production-grade web and mobile applications, client-facing software solutions, and academic engineering systems.
           </p>
           <p>
-            My expertise spans the full development lifecycle — from designing user interfaces in Figma to implementing complex backend architectures with <strong className="text-foreground">Node.js, PostgreSQL, and Firebase</strong>. On the frontend, I work extensively with <strong className="text-foreground">React, Next.js, and Tailwind CSS</strong> for web, and <strong className="text-foreground">Flutter & Dart</strong> for cross-platform mobile apps.
+            Currently, I am contributing to an <strong className="text-foreground">early-stage startup</strong> focused on software solutions, digital products, websites, mobile apps, and product development. Previously, I worked as a <strong className="text-foreground">Full Stack Developer & App Developer Intern at Vithsutra Technologies</strong>, where I developed client-based mobile and web solutions including an RFID recharge app, attendance platforms, and permission portals.
           </p>
           <p>
-            What sets me apart is my ability to leverage <strong className="text-foreground">AI tools and prompt engineering</strong> to significantly accelerate development. I use AI-assisted coding workflows, integrate LLMs into application pipelines, and craft precise prompts that turn AI into a reliable development partner — making me faster and more productive without sacrificing code quality.
+            My engineering stack spans <strong className="text-foreground">React, Node.js, Express, PostgreSQL, Firebase, Flutter, and Python</strong>. What empowers my productivity is an <strong className="text-foreground">AI-assisted development workflow</strong>—leveraging LLMs and prompt engineering to architect, test, and ship clean, maintainable software at high speed without sacrificing code quality.
           </p>
           <p>
-            I am actively seeking <strong className="text-foreground">software engineering roles, internships, and freelance opportunities</strong> where I can contribute to meaningful technical challenges and deliver real business value.
+            I hold a solid academic background pursuing my <strong className="text-foreground">B.E. in Computer Science & Engineering</strong> at Alva&apos;s Institute of Engineering and Technology with an <strong className="text-foreground">8.9/10 CGPA</strong>, and I am actively open to software engineering opportunities, product roles, and client collaborations.
           </p>
         </motion.div>
 
         {/* EXPERIENCE */}
         <motion.div variants={fade} transition={{ duration: 0.5 }} className="mb-24">
           <span className="label">01 — Experience</span>
-          <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">Where I&apos;ve Worked</h2>
+          <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">Professional Experience</h2>
 
-          <Card>
-            <div className="p-7 sm:p-9">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
-                    <Briefcase size={20} />
+          <div className="space-y-6">
+            {/* Startup */}
+            <Card>
+              <div className="p-7 sm:p-9">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <Rocket size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-heading font-bold">Software Developer | Early-Stage Startup</h3>
+                      <p className="text-muted text-sm font-medium">Startup Venture (Name Yet to Be Finalized)</p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-lg font-heading font-bold">Full Stack Developer & App Developer Intern</h3>
-                    <p className="text-muted text-sm font-medium">Vithsutra Technologies</p>
-                  </div>
+                  <span className="label bg-surface-hover px-3 py-1.5 rounded-lg shrink-0 flex items-center gap-2">
+                    <Calendar size={12} /> Jul 2026 – Present
+                  </span>
                 </div>
-                <span className="label bg-surface-hover px-3 py-1.5 rounded-lg shrink-0 flex items-center gap-2">
-                  <Calendar size={12} /> Dec 2025 – May 2026
-                </span>
+                <ul className="space-y-3 text-muted text-sm leading-relaxed ml-0 sm:ml-[60px]">
+                  {[
+                    "Contribute to an early-stage startup focused on software solutions, web development, mobile applications, digital products, and technology-driven services.",
+                    "Develop client-based projects, including marketplace applications and business websites, covering frontend development, backend integration, database workflows, responsive design, and application functionality.",
+                    "Work on software development, UI/UX design, implementation, testing, debugging, automation, and technology research to develop solutions based on client requirements.",
+                    "Currently involved in developing an early-stage product, including product planning, feature development, technical implementation, prototyping, and iterative development.",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/70 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <ul className="space-y-3 text-muted text-sm leading-relaxed ml-[60px]">
-                {[
-                  "Developed and shipped client-facing web and mobile applications, contributing to frontend interfaces, backend-connected modules, and complete application workflows from design to deployment.",
-                  "Built production features using JavaScript, React, Flutter, and database-backed workflows — implementing user authentication flows, payment integrations, and real-time data handling.",
-                  "Worked on API development and integration with PostgreSQL and Firebase, ensuring data consistency and scalable backend architecture.",
-                  "Collaborated with the team on testing, debugging, code reviews, and iterative feature development across multiple concurrent client projects.",
-                  "Applied AI-assisted development practices using prompt engineering to accelerate feature implementation and code quality.",
-                ].map((item, i) => (
-                  <li key={i} className="flex gap-3">
-                    <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary/50 shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </Card>
+            </Card>
+
+            {/* Vithsutra */}
+            <Card>
+              <div className="p-7 sm:p-9">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 mb-6">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+                      <Briefcase size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-heading font-bold">Full Stack Developer & App Developer Intern</h3>
+                      <p className="text-muted text-sm font-medium">Vithsutra Technologies</p>
+                    </div>
+                  </div>
+                  <span className="label bg-surface-hover px-3 py-1.5 rounded-lg shrink-0 flex items-center gap-2">
+                    <Calendar size={12} /> Dec 2025 – May 2026
+                  </span>
+                </div>
+                <ul className="space-y-3 text-muted text-sm leading-relaxed ml-0 sm:ml-[60px]">
+                  {[
+                    "Contributed to client-based web and mobile application development, working on frontend interfaces, backend-connected modules, database operations, and application workflows.",
+                    "Developed a telephone/RFID card recharge application using Flutter and Firebase, implementing authentication, balance management, recharge workflows, and transaction handling.",
+                    "Worked on multiple website development projects, including attendance management and permission management systems, involving responsive interfaces and workflow-based functionality.",
+                    "Implemented and refined features using JavaScript, React, Flutter, Firebase, and related technologies while assisting with debugging, testing, and development tasks.",
+                  ].map((item, i) => (
+                    <li key={i} className="flex gap-3">
+                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-secondary/70 shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Card>
+          </div>
         </motion.div>
 
         {/* EDUCATION */}
@@ -90,72 +126,140 @@ export default function About() {
           <span className="label">02 — Education</span>
           <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">Academic Background</h2>
 
-          <Card>
-            <div className="p-7 sm:p-9">
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <GraduationCap size={20} />
+          <div className="space-y-5">
+            {/* College */}
+            <Card>
+              <div className="p-7 sm:p-9">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center shrink-0 mt-0.5">
+                      <GraduationCap size={20} />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-heading font-bold">Bachelor of Engineering in Computer Science & Engineering</h3>
+                      <p className="text-muted text-sm font-medium">Alva&apos;s Institute of Engineering and Technology</p>
+                    </div>
                   </div>
+                  <span className="label bg-surface-hover px-3 py-1.5 rounded-lg shrink-0 flex items-center gap-2">
+                    <Calendar size={12} /> 2023 – 2027
+                  </span>
+                </div>
+                <div className="mt-6 ml-0 sm:ml-[60px] flex flex-wrap gap-x-8 gap-y-2 text-sm">
+                  <div><span className="text-muted">CGPA:</span> <span className="text-primary font-bold text-base">8.9/10</span></div>
+                  <div className="flex items-center gap-1.5 text-muted"><MapPin size={13} /> Moodbidri, Karnataka</div>
+                </div>
+                <div className="mt-4 ml-0 sm:ml-[60px]">
+                  <p className="text-sm text-muted leading-relaxed">
+                    Key coursework: Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, Object-Oriented Programming, and Software Engineering.
+                  </p>
+                </div>
+              </div>
+            </Card>
+
+            {/* PU College */}
+            <Card>
+              <div className="p-6 sm:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
                   <div>
-                    <h3 className="text-lg font-heading font-bold">B.E. in Computer Science & Engineering</h3>
-                    <p className="text-muted text-sm font-medium">Alva&apos;s Institute of Engineering and Technology</p>
+                    <h3 className="text-base font-heading font-bold">Base PU College</h3>
+                    <p className="text-muted text-sm">Class XII, State Board · Rajajinagar, Bangalore</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="label text-primary font-bold text-sm">83.33%</span>
+                    <span className="label bg-surface-hover px-2.5 py-1 rounded text-xs">2023</span>
                   </div>
                 </div>
-                <span className="label bg-surface-hover px-3 py-1.5 rounded-lg shrink-0 flex items-center gap-2">
-                  <Calendar size={12} /> 2023 – 2027
-                </span>
               </div>
-              <div className="mt-6 ml-[60px] flex flex-wrap gap-x-8 gap-y-2 text-sm">
-                <div><span className="text-muted">CGPA:</span> <span className="text-primary font-bold text-base">8.9/10</span></div>
-                <div className="flex items-center gap-1.5 text-muted"><MapPin size={13} /> Moodbidri, Karnataka</div>
-              </div>
-              <div className="mt-5 ml-[60px]">
-                <p className="text-sm text-muted leading-relaxed">
-                  Coursework includes Data Structures & Algorithms, Operating Systems, Database Management Systems, Computer Networks, Object-Oriented Programming, Software Engineering, and Machine Learning fundamentals.
-                </p>
-              </div>
-            </div>
-          </Card>
-        </motion.div>
+            </Card>
 
-        {/* WHAT I BRING */}
-        <motion.div variants={fade} transition={{ duration: 0.5 }} className="mb-24">
-          <span className="label">03 — Strengths</span>
-          <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">What I Bring to the Table</h2>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            {[
-              { icon: <Cpu size={18} />, title: "AI-First Mindset", desc: "I integrate AI tools into my workflow — from using LLMs to debug complex issues to generating boilerplate code with precise prompts, making me significantly faster than traditional development." },
-              { icon: <BookOpen size={18} />, title: "Self-Taught & Adaptive", desc: "Most of my technical skills are self-taught through real projects and documentation. I can pick up new technologies quickly and apply them to solve actual problems." },
-              { icon: <Briefcase size={18} />, title: "Client-Ready", desc: "With experience delivering software for paying clients, I understand requirements gathering, iterative feedback, deadlines, and the importance of writing maintainable, well-documented code." },
-              { icon: <GraduationCap size={18} />, title: "Strong Foundations", desc: "A solid academic record (8.9 CGPA) combined with practical knowledge of DSA, system design patterns, and software engineering principles." },
-            ].map((item) => (
-              <Card key={item.title}>
-                <div className="p-6">
-                  <div className="w-10 h-10 rounded-xl bg-accent/8 flex items-center justify-center text-accent mb-4">{item.icon}</div>
-                  <h3 className="text-base font-heading font-bold mb-2">{item.title}</h3>
-                  <p className="text-muted text-sm leading-relaxed">{item.desc}</p>
+            {/* High School */}
+            <Card>
+              <div className="p-6 sm:p-7">
+                <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-heading font-bold">Aryan Presidency School</h3>
+                    <p className="text-muted text-sm">Class X, ICSE Board · Nagarbhavi, Bangalore</p>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="label text-primary font-bold text-sm">85.7%</span>
+                    <span className="label bg-surface-hover px-2.5 py-1 rounded text-xs">2021</span>
+                  </div>
                 </div>
-              </Card>
-            ))}
+              </div>
+            </Card>
           </div>
         </motion.div>
 
         {/* SKILLS */}
-        <motion.div variants={fade} transition={{ duration: 0.5 }}>
-          <span className="label">04 — Skills</span>
+        <motion.div variants={fade} transition={{ duration: 0.5 }} className="mb-24">
+          <span className="label">03 — Skills</span>
           <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">Technical Toolbox</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {skills.map((g) => (
               <Card key={g.category}>
-                <CardHeader><div className="flex items-center gap-3"><Wrench size={14} className="text-muted" /><h3 className="font-heading font-bold text-sm">{g.category}</h3></div></CardHeader>
-                <CardContent><div className="flex flex-wrap gap-2">
-                  {g.items.map(s => <span key={s} className="tag">{s}</span>)}
-                </div></CardContent>
+                <CardHeader>
+                  <div className="flex items-center gap-3">
+                    <Wrench size={14} className="text-primary" />
+                    <h3 className="font-heading font-bold text-sm">{g.category}</h3>
+                  </div>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {g.items.map(s => <span key={s} className="tag">{s}</span>)}
+                  </div>
+                </CardContent>
               </Card>
             ))}
+          </div>
+        </motion.div>
+
+        {/* CERTIFICATIONS & SOFT SKILLS */}
+        <motion.div variants={fade} transition={{ duration: 0.5 }}>
+          <span className="label">04 — Certifications & More</span>
+          <h2 className="text-3xl font-heading font-bold tracking-tight mt-4 mb-8">Certifications & Capabilities</h2>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card>
+              <div className="p-7">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-9 h-9 rounded-xl bg-accent/10 text-accent flex items-center justify-center">
+                    <Award size={18} />
+                  </div>
+                  <h3 className="font-heading font-bold text-base">Certifications</h3>
+                </div>
+                <ul className="space-y-2.5 text-sm text-muted">
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> NPTEL SWAYAM – Introduction to Graphic Design</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> NPTEL SWAYAM – Data Structures and Algorithms</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Full Stack Web Development Certification</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Coursera Certifications</li>
+                  <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-accent" /> Infosys Springboard</li>
+                </ul>
+              </div>
+            </Card>
+
+            <Card>
+              <div className="p-7 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 mb-5">
+                    <div className="w-9 h-9 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
+                      <Languages size={18} />
+                    </div>
+                    <h3 className="font-heading font-bold text-base">Languages & Soft Skills</h3>
+                  </div>
+                  <div className="mb-4">
+                    <p className="text-xs label mb-1.5">Languages</p>
+                    <p className="text-sm text-muted">English (Fluent) · Hindi (Fluent) · Kannada (Fluent)</p>
+                  </div>
+                  <div>
+                    <p className="text-xs label mb-1.5">Core Strengths</p>
+                    <p className="text-sm text-muted leading-relaxed">
+                      Problem-Solving, Critical Thinking, Teamwork, Communication, Adaptability, Time Management, Collaboration, and Creativity.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </Card>
           </div>
         </motion.div>
 

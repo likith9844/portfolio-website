@@ -2,48 +2,47 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageSquare, X, Send, Bot, User, Minimize2 } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, Minimize2 } from 'lucide-react';
 
 type Message = { id: string; text: string; sender: 'user' | 'bot'; isTyping?: boolean };
 
-const initialMessage = "Hi! I'm Likith's AI Assistant. You can ask me about his skills, projects, experience, or how to contact him. How can I help you today?";
+const initialMessage = "Hi! I'm Likith's AI Assistant. You can ask me about his software development skills, startup & client projects, internship experience, or how to get in touch. How can I help you today?";
 
 // Enhanced Rule-Based AI Engine
 function generateResponse(input: string): string {
   const lowerInput = input.toLowerCase();
   
-  // Regex patterns for better matching efficiency and coverage
   const match = (pattern: RegExp) => pattern.test(lowerInput);
 
   if (match(/skill|tech|stack|know|language|framework|tool/)) {
-    return "Likith's expertise spans the full stack. He builds frontends with React, Next.js, and Tailwind CSS. For mobile, he uses Flutter and Dart. His backends are powered by Node.js, Express, and PostgreSQL/MongoDB. He also heavily utilizes AI (LLMs & Prompt Engineering) to accelerate development.";
+    return "Likith is skilled in Full-Stack, Mobile, and AI engineering. His languages include JavaScript, Python, Dart, SQL, and HTML. He builds with React.js, Next.js, Node.js, Express.js, Flutter, Flask, and Tailwind CSS. For databases and cloud, he works with PostgreSQL, MongoDB, Firebase, SQLite, Docker, AWS, and CI/CD pipelines.";
   }
-  if (match(/project|portfolio|work|built|made|app/)) {
-    return "Likith has engineered several production-grade applications. Highlights include the 'ANI Marketplace App' (a scalable Flutter/PostgreSQL platform with payment gateways), 'ForenAdb Mobile Forensics' (a Python desktop tool for data extraction), and an 'AI Sign Language Translator'. Check out the Projects page for full details!";
+  if (match(/project|portfolio|work|built|made|app|climate|ani|recharge|forenadb/)) {
+    return "Likith has engineered 7 key projects across client startups, internships, and research: 1) 'ANI Marketplace App & Website' (Flutter, React, Node.js, PostgreSQL with Razorpay/Stripe), 2) 'Climate Craft Website' (responsive commercial website in React & Tailwind), 3) 'Telephone Card Recharge App' (Flutter & Firebase RFID recharge platform), 4) 'Attendance Management Website', 5) 'Permission Management Portal', 6) 'ForenAdb' (Android forensics via ADB & Python), and 7) 'Sign Language Translation System' (OpenCV & ML).";
   }
-  if (match(/experience|intern|job|work|role/)) {
-    return "He gained professional experience as a Full Stack & App Developer Intern at Vithsutra Technologies (Dec 2025 - May 2026). There, he independently built and shipped production client applications using Flutter, React, and PostgreSQL, significantly improving his ability to write scalable, production-ready code.";
+  if (match(/experience|startup|intern|job|work|role|company/)) {
+    return "Likith currently works as a Software Developer at an Early-Stage Startup (Jul 2026 – Present), building client projects like marketplace apps and business websites. Previously, he was a Full Stack Developer & App Developer Intern at Vithsutra Technologies (Dec 2025 – May 2026), where he developed an RFID/telephone recharge app and client web systems.";
   }
-  if (match(/contact|email|hire|reach|phone|call/)) {
-    return "You can reach Likith directly at likith.s.9844@gmail.com, or give him a call at +91-9844844956. He is currently seeking full-time software engineering roles and freelance opportunities. Feel free to use the Contact page form as well!";
+  if (match(/contact|email|hire|reach|phone|call|location/)) {
+    return "You can reach Likith at likith.s.9844@gmail.com, or phone him at +91-9844844956. He is based in Bangalore, India, and is open to software engineering opportunities, product roles, and client contracts. You can also send a direct message through the Contact page form!";
   }
-  if (match(/education|cgpa|study|college|degree|university/)) {
-    return "Likith is pursuing his B.E. in Computer Science & Engineering at Alva's Institute of Engineering and Technology (2023-2027). He maintains an excellent academic record with an 8.9/10 CGPA.";
+  if (match(/education|cgpa|study|college|degree|university|school/)) {
+    return "Likith is pursuing his B.E. in Computer Science & Engineering at Alva's Institute of Engineering and Technology (2023–2027) with an outstanding 8.9/10 CGPA. He completed Class XII at Base PU College (83.33%) and Class X at Aryan Presidency School (85.7%).";
   }
-  if (match(/resume|cv|download/)) {
-    return "You can view and download his completely printable, web-optimized resume by clicking the 'Resume' link in the top navigation bar.";
+  if (match(/resume|cv|download|pdf/)) {
+    return "You can view the interactive resume on the /resume page, print it directly, or download the official PDF from the top action bar on that page.";
   }
-  if (match(/ai|prompt|llm|gpt/)) {
-    return "Likith doesn't just write code—he leverages AI to write it faster and better. As an AI & Prompt Engineer, he uses advanced LLMs to debug complex issues, design system architectures, and automate repetitive tasks, making him an incredibly efficient developer.";
+  if (match(/ai|prompt|llm|gpt|ml/)) {
+    return "Likith leverages AI-assisted development (LLMs & prompt engineering) to accelerate coding, debugging, and system prototyping. He has also developed machine learning projects like a Computer Vision-based Sign Language Translation System.";
   }
   if (match(/^hi$|^hello$|^hey$|^greetings$/)) {
-    return "Hello there! I'm Likith's AI Assistant. How can I help you learn more about his background, skills, or projects today?";
+    return "Hello! I'm Likith's portfolio AI assistant. Feel free to ask me anything about his projects, startup experience, tech stack, or how to contact him!";
   }
   if (match(/who are you|what are you|bot/)) {
-    return "I am a custom AI assistant built directly into Likith's portfolio. I'm here to provide you with instant information about his qualifications, experience, and contact details!";
+    return "I am Likith's personal AI assistant built into his portfolio. I can answer questions regarding his development background, projects, technical skills, and availability.";
   }
   
-  return "That's an interesting question! I am specifically trained on Likith's professional portfolio. Try asking me about his 'skills', 'experience', 'projects', 'education', or how to 'contact' him.";
+  return "Thanks for asking! I'm trained on Likith's portfolio. You can ask me about his 'projects' (like ANI Marketplace or Climate Craft), his 'startup & internship experience', his 'technical skills', or his 'education'.";
 }
 
 export function AIChatbot() {
@@ -79,7 +78,7 @@ export function AIChatbot() {
       setMessages(prev => 
         prev.map(msg => msg.id === typingId ? { ...msg, text: responseText, isTyping: false } : msg)
       );
-    }, 1200);
+    }, 900);
   };
 
   return (
@@ -111,6 +110,7 @@ export function AIChatbot() {
               <button 
                 onClick={() => setIsOpen(false)}
                 className="p-1.5 text-muted hover:text-foreground hover:bg-surface rounded-lg transition-colors"
+                aria-label="Close chat"
               >
                 <Minimize2 size={16} />
               </button>
@@ -157,6 +157,7 @@ export function AIChatbot() {
                   type="submit"
                   disabled={!inputValue.trim()}
                   className="w-10 h-10 rounded-xl bg-primary text-background flex items-center justify-center shrink-0 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors"
+                  aria-label="Send message"
                 >
                   <Send size={16} className="ml-0.5" />
                 </button>
@@ -172,6 +173,7 @@ export function AIChatbot() {
         className={`w-14 h-14 rounded-full flex items-center justify-center shadow-[0_8px_32px_rgba(224,122,95,0.3)] transition-all duration-300 hover:scale-105 ${
           isOpen ? 'bg-surface-hover border border-border-color text-muted' : 'bg-primary text-background'
         }`}
+        aria-label="Toggle AI assistant"
       >
         {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
       </button>

@@ -24,7 +24,7 @@ export function Footer() {
               <div className="flex gap-3 mt-6">
                 {[
                   { href: "https://github.com/likith9844", icon: <GithubIcon size={16} />, label: "GitHub" },
-                  { href: "https://www.linkedin.com/in/likith-s-2004/", icon: <LinkedinIcon size={16} />, label: "LinkedIn" },
+                  { href: "https://www.linkedin.com/in/likith-s-2004-", icon: <LinkedinIcon size={16} />, label: "LinkedIn" },
                   { href: "mailto:likith.s.9844@gmail.com", icon: <Mail size={16} />, label: "Email" },
                 ].map(l => (
                   <a key={l.label} href={l.href} target={l.href.startsWith('mailto') ? undefined : "_blank"} rel="noopener noreferrer" aria-label={l.label}

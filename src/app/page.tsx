@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowDown, Download, Cpu, Smartphone, Globe, Database, Sparkles, Zap } from 'lucide-react';
+import { ArrowRight, ArrowDown, Download, Cpu, Smartphone, Globe, Database, Sparkles, Zap, ShieldCheck } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -14,10 +14,10 @@ const fade = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
 const stagger = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
 
 const stats = [
-  { value: '6+', label: 'Projects Delivered' },
-  { value: '6mo', label: 'Industry Experience' },
+  { value: '7+', label: 'Projects Delivered' },
+  { value: 'Startup', label: 'Product & Client Work' },
   { value: '8.9', label: 'CGPA / 10' },
-  { value: '10+', label: 'Technologies' },
+  { value: '15+', label: 'Technologies' },
 ];
 
 export default function Home() {
@@ -48,12 +48,12 @@ export default function Home() {
 
               <motion.p variants={fade} transition={{ duration: 0.5 }}
                 className="mt-4 text-xl sm:text-2xl font-heading font-medium text-muted tracking-tight">
-                Full Stack Developer · App Developer · AI & Prompt Engineer
+                Software Developer · Full-Stack & App Developer · AI Engineer
               </motion.p>
 
               <motion.p variants={fade} transition={{ duration: 0.5 }}
                 className="mt-6 text-muted max-w-xl leading-relaxed">
-                I build production-ready web & mobile applications using React, Next.js, Flutter, and Node.js — and I leverage AI tools and prompt engineering to accelerate development workflows. I hold a B.E. in Computer Science & Engineering from Alva&apos;s Institute of Engineering and Technology with hands-on client project experience.
+                I build production-ready web & mobile applications using React, Next.js, Flutter, Node.js, and Python — and I leverage AI tools and prompt engineering to accelerate development workflows. Experienced in delivering client projects through early-stage startup work and industry internships.
               </motion.p>
 
               <motion.div variants={fade} transition={{ duration: 0.5 }} className="mt-10 flex flex-wrap gap-4">
@@ -71,15 +71,13 @@ export default function Home() {
                   <GithubIcon size={18} /> likith9844
                 </a>
                 <span className="w-px h-4 bg-border-color" />
-                <a href="https://www.linkedin.com/in/likith-s-2004/" target="_blank" rel="noopener noreferrer"
+                <a href="https://www.linkedin.com/in/likith-s-2004-" target="_blank" rel="noopener noreferrer"
                    className="flex items-center gap-2 text-sm hover:text-primary transition-colors font-mono">
-                  <LinkedinIcon size={18} /> likith-s-2004
+                  <LinkedinIcon size={18} /> likith-s-2004-
                 </a>
               </motion.div>
             </motion.div>
 
-            {/* Right — Code Block & Profile 3D Card */}
-            {/* Right — Code Block & Profile 3D Card */}
             {/* Right — 3D Profile Card */}
             <motion.div className="lg:col-span-5 hidden lg:flex items-center justify-center w-full h-full" initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.6, delay: 0.3 }}>
                 <div className="w-full max-w-[220px] aspect-[4/5] relative">
@@ -118,10 +116,10 @@ export default function Home() {
             <div className="flex-1">
               <div className="flex items-center gap-4 mb-4"><span className="label">01 — Services</span></div>
               <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">What I Offer</h2>
-              <p className="text-muted max-w-xl">From idea to deployment — I handle the full lifecycle.</p>
+              <p className="text-muted max-w-xl">From concept, prototyping, and UI design to production backend deployment.</p>
             </div>
             
-            {/* The abstract 3D Core moved here */}
+            {/* The abstract 3D Core */}
             <div className="hidden lg:block w-[400px] shrink-0">
               <Hero3DCore />
             </div>
@@ -129,10 +127,10 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { icon: <Globe size={20} />, title: "Web Development", desc: "React, Next.js, Tailwind — responsive SPAs, SSR websites, and dashboards." },
-              { icon: <Smartphone size={20} />, title: "App Development", desc: "Flutter & Dart — cross-platform mobile apps with native feel and Firebase integration." },
-              { icon: <Database size={20} />, title: "Backend & APIs", desc: "Node.js, Express, PostgreSQL, MongoDB — scalable REST APIs and microservices." },
-              { icon: <Cpu size={20} />, title: "AI-Powered Dev", desc: "AI-assisted coding, prompt engineering, LLM integration, and AI workflow automation." },
+              { icon: <Globe size={20} />, title: "Web Development", desc: "React, Next.js, Tailwind CSS — responsive SPAs, modern business sites, and performant client dashboards." },
+              { icon: <Smartphone size={20} />, title: "App Development", desc: "Flutter & Dart — cross-platform mobile applications with native feel, Firebase integration, and payment gateways." },
+              { icon: <Database size={20} />, title: "Backend & APIs", desc: "Node.js, Express, PostgreSQL, MongoDB, Python — robust REST APIs and scalable database workflows." },
+              { icon: <Cpu size={20} />, title: "AI-Powered Dev", desc: "AI-assisted coding, prompt engineering, LLM pipeline integration, and automated product prototyping." },
             ].map((item, i) => (
               <motion.div key={item.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.3, delay: i * 0.08 }}>
@@ -157,10 +155,10 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-4 mb-4"><span className="label">02 — Portfolio</span></div>
               <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">Featured Projects</h2>
-              <p className="text-muted max-w-xl">Production client work and research-driven academic projects.</p>
+              <p className="text-muted max-w-xl">A selection of client products, startup ventures, and research engineering systems.</p>
             </div>
             <Button variant="ghost" asChild className="hidden md:flex shrink-0">
-              <Link href="/projects">All Projects <ArrowRight size={16} /></Link>
+              <Link href="/projects">All 7 Projects <ArrowRight size={16} /></Link>
             </Button>
           </div>
 
@@ -168,16 +166,23 @@ export default function Home() {
             {[
               {
                 num: "01",
-                title: "ANI Marketplace App",
-                type: "Client",
-                desc: "Full-stack marketplace mobile application with multi-role user authentication, Razorpay & Stripe payment gateway integration, real-time product catalog management, order tracking, and a PostgreSQL-backed admin panel.",
-                tech: ["Flutter", "Node.js", "PostgreSQL", "Razorpay", "Stripe"],
+                title: "ANI Marketplace App & Website",
+                type: "Client Project – Startup Venture",
+                desc: "A marketplace ecosystem consisting of a mobile app and web platform with multi-role authentication, product workflows, and payment integration with Razorpay & Stripe.",
+                tech: ["Flutter", "React.js", "Node.js", "PostgreSQL", "Razorpay", "Stripe"],
               },
               {
                 num: "02",
-                title: "ForenAdb Mobile Forensics",
-                type: "Academic",
-                desc: "Desktop forensics platform that communicates with Android devices via ADB to extract call logs, SMS, contacts, and app data. Features SHA-256 evidence hashing for integrity verification and automated PDF report generation.",
+                title: "Climate Craft Website",
+                type: "Client Project – Startup Venture",
+                desc: "Designed and developed a professional responsive website for Climate Craft to present its products, services, and business solutions with interactive frontend components.",
+                tech: ["React.js", "Tailwind CSS", "Responsive Web Design"],
+              },
+              {
+                num: "03",
+                title: "ForenAdb – Android Mobile Forensics Platform",
+                type: "Academic & Research",
+                desc: "Desktop forensics platform that extracts and analyzes Android device data via ADB with SHA-256 evidence hashing for integrity verification and automated reporting.",
                 tech: ["Python", "Flask", "SQLite", "ADB"],
               },
             ].map((p) => (
@@ -188,7 +193,7 @@ export default function Home() {
                     <span className="text-3xl font-heading font-extrabold text-border-color group-hover:text-primary/20 transition-colors hidden sm:block">{p.num}</span>
                     <div className="flex-1">
                       <div className="flex items-center gap-3 mb-3">
-                        <span className={`label text-[11px] ${p.type === 'Client' ? 'text-primary' : 'text-secondary'}`}>{p.type}</span>
+                        <span className="label text-[11px] text-primary">{p.type}</span>
                       </div>
                       <h3 className="text-xl font-heading font-bold mb-3">{p.title}</h3>
                       <p className="text-muted text-sm leading-relaxed mb-5">{p.desc}</p>
@@ -203,7 +208,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center md:hidden">
-            <Button variant="outline" asChild><Link href="/projects">View All Projects</Link></Button>
+            <Button variant="outline" asChild><Link href="/projects">View All 7 Projects</Link></Button>
           </div>
         </div>
       </section>
@@ -212,14 +217,14 @@ export default function Home() {
       <section className="py-28">
         <div className="line-fade" />
         <div className="container mx-auto px-5 sm:px-6 lg:px-8 pt-28">
-          <div className="flex items-center gap-4 mb-4"><span className="label">03 — Learning</span></div>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-14">Currently Exploring</h2>
+          <div className="flex items-center gap-4 mb-4"><span className="label">03 — Learning & Focus</span></div>
+          <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-14">Areas of Focus</h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
             {[
-              { icon: <Sparkles size={20} />, title: "LLM & Prompt Engineering", desc: "Building AI-augmented development workflows, crafting effective prompts for code generation, and integrating LLMs into application pipelines." },
-              { icon: <Zap size={20} />, title: "DevOps & Cloud", desc: "Docker containerization, CI/CD pipelines with GitHub Actions, AWS deployment, and infrastructure-as-code practices." },
-              { icon: <Globe size={20} />, title: "System Design", desc: "Scalable architecture patterns, microservices, database optimization, caching strategies, and distributed systems fundamentals." },
+              { icon: <Sparkles size={20} />, title: "AI-Assisted Development", desc: "Building AI-augmented developer workflows, utilizing prompt engineering for rapid prototyping, and integrating LLMs into web and mobile platforms." },
+              { icon: <Zap size={20} />, title: "DevOps & Cloud", desc: "AWS Cloud Computing, Docker containerization, and CI/CD pipelines to ensure seamless, scalable application deployments." },
+              { icon: <Globe size={20} />, title: "Full-Stack System Design", desc: "Scalable architecture patterns, REST API design, database optimization with PostgreSQL & MongoDB, and high-performance frontend interfaces." },
             ].map((item, i) => (
               <motion.div key={item.title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }} transition={{ duration: 0.3, delay: i * 0.08 }}>
@@ -246,7 +251,7 @@ export default function Home() {
               <div className="relative z-10">
                 <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">Let&apos;s build something together.</h2>
                 <p className="text-muted max-w-md mx-auto mb-8 leading-relaxed">
-                  Whether you need a developer for your team, a freelancer for a project, or just want to connect — I&apos;m all ears.
+                  Whether you need a developer for your product, an engineer for your team, or a freelancer for a client project — I&apos;m ready to collaborate.
                 </p>
                 <div className="flex flex-wrap justify-center gap-4">
                   <Button size="lg" asChild><Link href="/resume"><Download size={18} /> View Resume</Link></Button>

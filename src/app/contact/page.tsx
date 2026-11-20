@@ -111,9 +111,9 @@ export default function Contact() {
                 <GithubIcon size={16} /> <span className="font-mono text-xs">likith9844</span>
                 <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
-              <a href="https://www.linkedin.com/in/likith-s-2004/" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.linkedin.com/in/likith-s-2004-" target="_blank" rel="noopener noreferrer"
                  className="flex-1 card flex items-center justify-center gap-2.5 px-4 py-4 text-muted hover:text-primary hover:border-primary/20 transition-all duration-300 text-sm font-medium group">
-                <LinkedinIcon size={16} /> <span className="font-mono text-xs">likith-s-2004</span>
+                <LinkedinIcon size={16} /> <span className="font-mono text-xs">likith-s-2004-</span>
                 <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
               </a>
             </div>
