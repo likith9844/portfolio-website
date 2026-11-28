@@ -211,10 +211,29 @@ export default function Resume() {
                     <div>
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between">
                         <div className="flex flex-wrap items-baseline gap-2">
+                          <h4 className="text-sm font-bold print:text-black">Vipram Properties – Real Estate Platform</h4>
+                          <span className="text-[11px] text-muted font-mono print:text-gray-600">[React.js, Next.js, Google Maps API, Tailwind CSS, Node.js]</span>
+                        </div>
+                        <a href="https://vipramproperties.in/" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary hover:underline font-mono inline-flex items-center gap-1">
+                          vipramproperties.in <ExternalLink size={10} />
+                        </a>
+                      </div>
+                      <ul className="mt-1.5 space-y-1 text-xs text-muted leading-relaxed print:text-gray-800 pl-1">
+                        <li className="flex gap-2"><span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 shrink-0" />Designed and developed a complete property discovery and management platform covering property listings, unit/plot management, and buyer-seller workflows in Udupi & Dakshina Kannada.</li>
+                        <li className="flex gap-2"><span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 shrink-0" />Implemented interactive Google Maps integration with project boundary calculations, landmark proximity, and side-by-side property comparison.</li>
+                        <li className="flex gap-2"><span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 shrink-0" />Integrated automated WhatsApp enquiry flows, property valuation estimation, and CRM sales pipeline tracking.</li>
+                      </ul>
+                    </div>
+
+                    <div>
+                      <div className="flex flex-col sm:flex-row sm:items-baseline justify-between">
+                        <div className="flex flex-wrap items-baseline gap-2">
                           <h4 className="text-sm font-bold print:text-black">ANI Marketplace App & Website</h4>
                           <span className="text-[11px] text-muted font-mono print:text-gray-600">[Flutter, React.js, Node.js, PostgreSQL]</span>
                         </div>
-                        <span className="text-[11px] text-muted italic font-mono">Client Project – Startup Venture</span>
+                        <a href="https://artistnetworkinternational.com/" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary hover:underline font-mono inline-flex items-center gap-1">
+                          artistnetworkinternational.com <ExternalLink size={10} />
+                        </a>
                       </div>
                       <ul className="mt-1.5 space-y-1 text-xs text-muted leading-relaxed print:text-gray-800 pl-1">
                         <li className="flex gap-2"><span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 shrink-0" />Developed a marketplace ecosystem consisting of a mobile application and web platform with authentication, product workflows, and payment integration.</li>
@@ -229,7 +248,9 @@ export default function Resume() {
                           <h4 className="text-sm font-bold print:text-black">Climate Craft Website</h4>
                           <span className="text-[11px] text-muted font-mono print:text-gray-600">[React.js, Tailwind CSS, Responsive Web Design]</span>
                         </div>
-                        <span className="text-[11px] text-muted italic font-mono">Client Project – Startup Venture</span>
+                        <a href="https://climatecraft.in/" target="_blank" rel="noopener noreferrer" className="text-[11px] text-primary hover:underline font-mono inline-flex items-center gap-1">
+                          climatecraft.in <ExternalLink size={10} />
+                        </a>
                       </div>
                       <ul className="mt-1.5 space-y-1 text-xs text-muted leading-relaxed print:text-gray-800 pl-1">
                         <li className="flex gap-2"><span className="mt-1.5 w-1 h-1 rounded-full bg-primary/70 shrink-0" />Designed and developed a professional responsive website for Climate Craft to present its products, services, and business solutions.</li>

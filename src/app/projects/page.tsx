@@ -2,34 +2,48 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Lock, Server, Smartphone, Globe, Cpu, Layers, MonitorSmartphone, ShieldCheck } from 'lucide-react';
+import { Lock, Server, Smartphone, Globe, Cpu, Layers, MonitorSmartphone, ShieldCheck, Building2, ExternalLink } from 'lucide-react';
 import { GithubIcon } from '@/components/ui/Icons';
 
 const projects = [
   {
     id: 1,
+    title: 'Vipram Properties',
+    type: 'client' as const,
+    subType: 'Client Project – Real Estate Platform',
+    icon: <Building2 size={44} strokeWidth={1.5} />,
+    summary: 'A complete property discovery, management, and growth platform designed for modern real estate advisory covering Udupi and Dakshina Kannada. Features verified property listings, 2D/3D interactive maps with project boundary calculations, individual plot/unit management, smart property search & side-by-side comparison, Google Maps landmark proximity, automated WhatsApp site-visit booking, and CRM sales pipelines.',
+    tech: ['React.js', 'Next.js', 'Tailwind CSS', 'Google Maps API', 'Node.js', 'REST APIs', 'WhatsApp Integration'],
+    role: 'Full Stack & Web Developer',
+    isPrivate: true,
+    liveUrl: 'https://vipramproperties.in/',
+  },
+  {
+    id: 2,
     title: 'ANI Marketplace App & Website',
     type: 'client' as const,
     subType: 'Client Project – Startup Venture',
     icon: <MonitorSmartphone size={44} strokeWidth={1.5} />,
-    summary: 'A full-scale marketplace ecosystem consisting of a mobile application and web platform with authentication, product workflows, and payment integration. Implemented frontend interfaces, backend-connected features, database operations, and transaction workflows using REST APIs. Integrated payment technologies including Razorpay and Stripe.',
+    summary: 'A full-scale marketplace ecosystem consisting of a mobile application and responsive web platform for Artist Network International. Implemented user authentication, product catalogs, order workflows, and secure payment gateway integrations with Razorpay and Stripe. Backend powered by Node.js and PostgreSQL for robust transaction handling.',
     tech: ['Flutter', 'React.js', 'Node.js', 'PostgreSQL', 'Razorpay', 'Stripe', 'REST APIs'],
     role: 'Full Stack & App Developer',
     isPrivate: true,
+    liveUrl: 'https://artistnetworkinternational.com/',
   },
   {
-    id: 2,
+    id: 3,
     title: 'Climate Craft Website',
     type: 'client' as const,
     subType: 'Client Project – Startup Venture',
     icon: <Globe size={44} strokeWidth={1.5} />,
-    summary: 'Designed and developed a professional responsive website for Climate Craft to present its products, services, and business solutions. Implemented structured product sections, responsive layouts, navigation, interactive elements, and mobile-friendly frontend components focused on user-friendly interface design and professional website presentation.',
+    summary: 'Designed and developed a professional responsive website for Climate Craft to present its products, services, and sustainable business solutions. Implemented structured product showcases, responsive grid layouts, intuitive navigation, interactive elements, and high-performance mobile-friendly frontend components.',
     tech: ['React.js', 'Tailwind CSS', 'Responsive Web Design', 'JavaScript', 'UI/UX'],
     role: 'Frontend Developer & UI/UX',
     isPrivate: true,
+    liveUrl: 'https://climatecraft.in/',
   },
   {
-    id: 3,
+    id: 4,
     title: 'Telephone Card Recharge Application',
     type: 'client' as const,
     subType: 'Client Project – Vithsutra Technologies',
@@ -40,7 +54,7 @@ const projects = [
     isPrivate: true,
   },
   {
-    id: 4,
+    id: 5,
     title: 'Attendance Management Website',
     type: 'client' as const,
     subType: 'Client Project – College',
@@ -51,7 +65,7 @@ const projects = [
     isPrivate: true,
   },
   {
-    id: 5,
+    id: 6,
     title: 'Permission Management Portal',
     type: 'client' as const,
     subType: 'Client Project – College',
@@ -62,7 +76,7 @@ const projects = [
     isPrivate: true,
   },
   {
-    id: 6,
+    id: 7,
     title: 'ForenAdb – Android Mobile Forensics Platform',
     type: 'academic' as const,
     subType: 'Academic Research Project',
@@ -74,7 +88,7 @@ const projects = [
     github: 'https://github.com/likith9844/ForenAdb',
   },
   {
-    id: 7,
+    id: 8,
     title: 'Sign Language Translation System',
     type: 'academic' as const,
     subType: 'Academic Research Project',
@@ -109,7 +123,7 @@ export default function Projects() {
             Featured Projects
           </h1>
           <p className="text-muted max-w-2xl">
-            A comprehensive look into my software development journey — encompassing early-stage startup ventures, client applications, industry internship platforms, and AI-driven academic research.
+            A comprehensive look into my software development journey — encompassing live client platforms, startup ventures, industry internship applications, and AI-driven academic research.
           </p>
           <div className="h-1 w-12 rounded-full bg-gradient-to-r from-primary to-accent mt-6" />
         </div>
@@ -183,18 +197,36 @@ export default function Projects() {
                         </span>
                       </div>
                       
-                      {project.isPrivate && (
+                      {project.liveUrl ? (
+                        <div className="absolute top-4 right-4 z-20 bg-primary/10 backdrop-blur-md px-2.5 py-1 rounded-md flex items-center gap-1.5 text-[10px] font-semibold border border-primary/30 text-primary">
+                          <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                          <span className="uppercase tracking-wider">Live Platform</span>
+                        </div>
+                      ) : project.isPrivate ? (
                         <div className="absolute top-4 right-4 z-20 bg-surface/80 backdrop-blur-md px-2 py-1 rounded-md flex items-center gap-1.5 text-[10px] font-medium border border-border-color">
                           <Lock size={10} className="text-accent" />
                           <span className="text-muted uppercase tracking-wider">Private</span>
                         </div>
-                      )}
+                      ) : null}
                     </div>
 
                     {/* Content Area */}
                     <div className="p-7 md:p-9 flex flex-col flex-grow">
                       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-1">
-                        <h3 className="text-2xl font-heading font-bold">{project.title}</h3>
+                        <div className="flex items-center gap-3">
+                          <h3 className="text-2xl font-heading font-bold">{project.title}</h3>
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-muted hover:text-primary transition-colors"
+                              title="Open Live Website"
+                            >
+                              <ExternalLink size={18} />
+                            </a>
+                          )}
+                        </div>
                         <span className="text-xs text-muted/70 font-mono">{project.subType}</span>
                       </div>
                       
@@ -211,15 +243,32 @@ export default function Projects() {
                           ))}
                         </div>
 
-                        {/* Link */}
-                        <div className="shrink-0">
-                          {!project.isPrivate && project.github ? (
-                            <a href={project.github} target="_blank" rel="noopener noreferrer"
-                               className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors border border-border-color px-4 py-2 rounded-lg bg-surface hover:bg-surface-hover">
+                        {/* Links */}
+                        <div className="shrink-0 flex items-center gap-3 flex-wrap">
+                          {project.liveUrl && (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-background bg-primary hover:bg-primary/90 transition-all border border-primary px-4 py-2 rounded-lg shadow-sm"
+                            >
+                              <ExternalLink size={15} /> Visit Website
+                            </a>
+                          )}
+
+                          {!project.isPrivate && project.github && (
+                            <a
+                              href={project.github}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-2 text-sm font-medium text-foreground hover:text-primary transition-colors border border-border-color px-4 py-2 rounded-lg bg-surface hover:bg-surface-hover"
+                            >
                               <GithubIcon size={16} /> View Source
                             </a>
-                          ) : (
-                            <span className="inline-flex items-center gap-2 text-xs text-muted/50 font-mono bg-surface-hover px-4 py-2.5 rounded-lg border border-border-color">
+                          )}
+
+                          {project.isPrivate && !project.liveUrl && (
+                            <span className="inline-flex items-center gap-2 text-xs text-muted/50 font-mono bg-surface-hover px-4 py-2 rounded-lg border border-border-color">
                               <Lock size={12} /> CLIENT CONFIDENTIAL
                             </span>
                           )}

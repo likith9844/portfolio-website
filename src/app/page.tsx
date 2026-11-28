@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowDown, Download, Cpu, Smartphone, Globe, Database, Sparkles, Zap, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ArrowDown, Download, Cpu, Smartphone, Globe, Database, Sparkles, Zap, ExternalLink } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/Icons';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -14,7 +14,7 @@ const fade = { initial: { opacity: 0, y: 20 }, animate: { opacity: 1, y: 0 } };
 const stagger = { initial: { opacity: 0 }, animate: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } } };
 
 const stats = [
-  { value: '7+', label: 'Projects Delivered' },
+  { value: '8+', label: 'Projects Delivered' },
   { value: 'Startup', label: 'Product & Client Work' },
   { value: '8.9', label: 'CGPA / 10' },
   { value: '15+', label: 'Technologies' },
@@ -53,7 +53,7 @@ export default function Home() {
 
               <motion.p variants={fade} transition={{ duration: 0.5 }}
                 className="mt-6 text-muted max-w-xl leading-relaxed">
-                I build production-ready web & mobile applications using React, Next.js, Flutter, Node.js, and Python — and I leverage AI tools and prompt engineering to accelerate development workflows. Experienced in delivering client projects through early-stage startup work and industry internships.
+                I build production-ready web & mobile applications using React, Next.js, Flutter, Node.js, and Python — and I leverage AI tools and prompt engineering to accelerate development workflows. Experienced in delivering client platforms through early-stage startup work and industry internships.
               </motion.p>
 
               <motion.div variants={fade} transition={{ duration: 0.5 }} className="mt-10 flex flex-wrap gap-4">
@@ -127,7 +127,7 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              { icon: <Globe size={20} />, title: "Web Development", desc: "React, Next.js, Tailwind CSS — responsive SPAs, modern business sites, and performant client dashboards." },
+              { icon: <Globe size={20} />, title: "Web Development", desc: "React, Next.js, Tailwind CSS — responsive SPAs, real estate platforms, and performant commercial websites." },
               { icon: <Smartphone size={20} />, title: "App Development", desc: "Flutter & Dart — cross-platform mobile applications with native feel, Firebase integration, and payment gateways." },
               { icon: <Database size={20} />, title: "Backend & APIs", desc: "Node.js, Express, PostgreSQL, MongoDB, Python — robust REST APIs and scalable database workflows." },
               { icon: <Cpu size={20} />, title: "AI-Powered Dev", desc: "AI-assisted coding, prompt engineering, LLM pipeline integration, and automated product prototyping." },
@@ -155,10 +155,10 @@ export default function Home() {
             <div>
               <div className="flex items-center gap-4 mb-4"><span className="label">02 — Portfolio</span></div>
               <h2 className="text-3xl md:text-4xl font-heading font-bold tracking-tight mb-4">Featured Projects</h2>
-              <p className="text-muted max-w-xl">A selection of client products, startup ventures, and research engineering systems.</p>
+              <p className="text-muted max-w-xl">A selection of live client platforms, startup ventures, and research engineering systems.</p>
             </div>
             <Button variant="ghost" asChild className="hidden md:flex shrink-0">
-              <Link href="/projects">All 7 Projects <ArrowRight size={16} /></Link>
+              <Link href="/projects">All 8+ Projects <ArrowRight size={16} /></Link>
             </Button>
           </div>
 
@@ -166,24 +166,30 @@ export default function Home() {
             {[
               {
                 num: "01",
+                title: "Vipram Properties",
+                subtitle: "Real Estate Discovery & Growth Platform",
+                type: "Client Project – Real Estate Platform",
+                liveUrl: "https://vipramproperties.in/",
+                desc: "A complete property discovery, management, and growth platform designed for modern real estate advisory across Udupi & Dakshina Kannada. Features interactive 2D/3D map discovery, project boundary calculation, smart property search, side-by-side comparisons, and automated WhatsApp site-visit bookings.",
+                tech: ["React.js", "Tailwind CSS", "Google Maps API", "Node.js", "REST APIs", "WhatsApp API"],
+              },
+              {
+                num: "02",
                 title: "ANI Marketplace App & Website",
+                subtitle: "Artist Network International",
                 type: "Client Project – Startup Venture",
+                liveUrl: "https://artistnetworkinternational.com/",
                 desc: "A marketplace ecosystem consisting of a mobile app and web platform with multi-role authentication, product workflows, and payment integration with Razorpay & Stripe.",
                 tech: ["Flutter", "React.js", "Node.js", "PostgreSQL", "Razorpay", "Stripe"],
               },
               {
-                num: "02",
-                title: "Climate Craft Website",
-                type: "Client Project – Startup Venture",
-                desc: "Designed and developed a professional responsive website for Climate Craft to present its products, services, and business solutions with interactive frontend components.",
-                tech: ["React.js", "Tailwind CSS", "Responsive Web Design"],
-              },
-              {
                 num: "03",
-                title: "ForenAdb – Android Mobile Forensics Platform",
-                type: "Academic & Research",
-                desc: "Desktop forensics platform that extracts and analyzes Android device data via ADB with SHA-256 evidence hashing for integrity verification and automated reporting.",
-                tech: ["Python", "Flask", "SQLite", "ADB"],
+                title: "Climate Craft Website",
+                subtitle: "Sustainable Living Solutions",
+                type: "Client Project – Startup Venture",
+                liveUrl: "https://climatecraft.in/",
+                desc: "Designed and developed a professional responsive website for Climate Craft to present its products, services, and sustainable business solutions with interactive frontend components.",
+                tech: ["React.js", "Tailwind CSS", "Responsive Web Design"],
               },
             ].map((p) => (
               <motion.div key={p.num} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }}
@@ -192,13 +198,38 @@ export default function Home() {
                   <div className="flex items-start gap-6">
                     <span className="text-3xl font-heading font-extrabold text-border-color group-hover:text-primary/20 transition-colors hidden sm:block">{p.num}</span>
                     <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
+                      <div className="flex items-center justify-between gap-4 mb-3">
                         <span className="label text-[11px] text-primary">{p.type}</span>
+                        {p.liveUrl && (
+                          <a
+                            href={p.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:text-primary/80 transition-colors"
+                          >
+                            Live Site <ExternalLink size={12} />
+                          </a>
+                        )}
                       </div>
-                      <h3 className="text-xl font-heading font-bold mb-3">{p.title}</h3>
+                      <div className="flex items-center gap-3 mb-1">
+                        <h3 className="text-xl font-heading font-bold">{p.title}</h3>
+                      </div>
+                      <p className="text-xs text-muted/70 font-mono mb-3">{p.subtitle}</p>
                       <p className="text-muted text-sm leading-relaxed mb-5">{p.desc}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {p.tech.map(t => <span key={t} className="tag">{t}</span>)}
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-border-color/50">
+                        <div className="flex flex-wrap gap-2">
+                          {p.tech.map(t => <span key={t} className="tag">{t}</span>)}
+                        </div>
+                        {p.liveUrl && (
+                          <a
+                            href={p.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 text-xs font-medium text-background bg-primary hover:bg-primary/90 transition-all px-3.5 py-2 rounded-lg shrink-0"
+                          >
+                            <ExternalLink size={13} /> Visit Website
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -208,7 +239,7 @@ export default function Home() {
           </div>
 
           <div className="mt-10 flex justify-center md:hidden">
-            <Button variant="outline" asChild><Link href="/projects">View All 7 Projects</Link></Button>
+            <Button variant="outline" asChild><Link href="/projects">View All 8+ Projects</Link></Button>
           </div>
         </div>
       </section>
